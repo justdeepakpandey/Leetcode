@@ -1,20 +1,18 @@
 class Solution {
     public int pivotIndex(int[] nums) {
-      int leftsum=0;
-      int rightsum=0;
-      int totalsum=0;
-      for(int i=0;i<nums.length;i++){
-        totalsum+=nums[i];
-      }
-      for(int i=0;i<nums.length;i++){
-        rightsum=totalsum-(leftsum+nums[i]);
-        if(leftsum==rightsum){
+        int ls=0;
+        int rs=0;
+        int ts=0;
+        for(int i=0;i<nums.length;i++){
+            ts+=nums[i];
+        }
+        for(int i=0;i<nums.length;i++){
+        rs=ts-(ls+nums[i]);
+        if(rs==ls){
             return i;
         }
-        leftsum+=nums[i];
-      }
-      return -1;
-
-
+        ls+=nums[i];
+        }
+        return -1;
     }
 }
