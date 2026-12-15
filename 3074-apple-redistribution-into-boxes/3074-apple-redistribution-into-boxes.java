@@ -1,19 +1,19 @@
 class Solution {
     public int minimumBoxes(int[] apple, int[] capacity) {
         int sum1=0;
+        int count=0;
+        int sum2=0;
+        Arrays.sort(capacity);
         for(int i=0;i<apple.length;i++){
             sum1+=apple[i];
         }
-        Arrays.sort(capacity);
-        int count=0;
-        int sum2=0;
         for(int i=capacity.length-1;i>=0;i--){
             sum2+=capacity[i];
-            count++;
-            if(sum2>=sum1){
-                return count;
+            if(sum2<sum1){
+                count++;
             }
+        
         }
-        return -1;
-    }
+        return count+1;
+   }
 }
